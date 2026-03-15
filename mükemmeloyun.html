@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Clicker Oyunu</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:#222;
+  color:white;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#score{
+  font-size:30px;
+  margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Clicker Oyunu</h1>
+
+<button id="clickBtn">Tıkla!</button>
+
+<div id="score">Skor: 0</div>
+
+<button id="buyAuto">Autoclicker Satın Al (50)</button>
+<div id="autoCount">Autoclicker: 0</div>
+
+<script>
+
+let score = 0;
+let clickPower = 1;
+
+let autoClickers = 0;
+let autoCost = 50;
+
+const clickBtn = document.getElementById("clickBtn");
+const scoreText = document.getElementById("score");
+const buyAuto = document.getElementById("buyAuto");
+const autoCountText = document.getElementById("autoCount");
+
+function updateUI(){
+  scoreText.textContent = "Skor: " + score;
+  autoCountText.textContent = "Autoclicker: " + autoClickers;
+  buyAuto.textContent = "Autoclicker Satın Al (" + autoCost + ")";
+}
+
+// manuel tıklama
+clickBtn.addEventListener("click", () => {
+  score += clickPower;
+  updateUI();
+});
+
+// autoclicker satın alma
+buyAuto.addEventListener("click", () => {
+  if(score >= autoCost){
+    score -= autoCost;
+    autoClickers++;
+    autoCost = Math.floor(autoCost * 1.5); // fiyat artar
+    updateUI();
+  }
+});
+
+// otomatik tıklama
+setInterval(() => {
+  score += autoClickers;
+  updateUI();
+},1000);
+
+updateUI();
+
+</script>
+
+</body>
+</html>
